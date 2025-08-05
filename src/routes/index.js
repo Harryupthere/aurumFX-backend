@@ -5,8 +5,8 @@ const userRoutes = require('./user.routes');
 const profileRoutes = require('./profile.routes');
 const adminRoutes = require('./admin.routes');
 
-router.use('/users', userRoutes);
-router.use('/profile', profileRoutes);
+//router.use('/users', userRoutes);
+//router.use('/profile', profileRoutes);
 router.use('/admin', adminRoutes);
 
 

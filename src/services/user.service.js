@@ -504,3 +504,60 @@ exports.loginUser = async (data) => {
   };
 };
 
+
+exports.waitlist = async (data) => {
+  const {
+    email,
+    phone,
+    ageRange,
+    country,
+    accountType,
+    name
+  } = data;
+
+  // Basic checks
+  if (!email || !isValidEmail(email)) {
+    return { code: 400, success: false, message: 'Invalid or missing email', data: null };
+  }
+
+    if (!phone) {
+    return { code: 400, success: false, message: 'Invalid or missing phone', data: null };
+  }
+
+  if (!country) {
+    return { code: 400, success: false, message: 'Invalid country', data: null };
+  }
+
+    if (!ageRange) {
+    return { code: 400, success: false, message: 'Invalid age', data: null };
+  }
+
+    if (!accountType) {
+    return { code: 400, success: false, message: 'Invalid Account Size', data: null };
+  }
+
+      if (!name) {
+    return { code: 400, success: false, message: 'Name is required', data: null };
+  }
+    const existingUser = await userModel.findWaitlistUserByEmail(email);
+  if (existingUser.length>0) {
+    return { code: 200, success: false, message: 'Email already in waitlist.', data: null };
+  }
+
+  const userId = await userModel.createWaitlistUser(
+      email,
+    phone,
+    ageRange,
+    country,
+    accountType,
+    name
+  );
+
+
+  return {
+    code: 201,
+    success: true,
+    message: 'Congratulations ! Your Email has been registered in waitlist. ',
+    data: null, // Return the token in response
+  };
+};

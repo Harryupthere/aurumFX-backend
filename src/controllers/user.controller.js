@@ -78,3 +78,13 @@ exports.login = async (req, res, next) => {
     next(err);
   }
 };
+
+
+exports.waitlist = async (req, res, next) => {
+  try {
+    const result = await userService.waitlist(req.body);
+    sendResponse(res, result.success,result.code, result.message, result.data);
+  } catch (err) {
+    next(err);
+  }
+};

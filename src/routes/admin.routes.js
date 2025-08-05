@@ -4,6 +4,7 @@ const router = express.Router();
 const { verifyAdminAuthToken } = require('../middlewares/auth.middleware');
 const { createAdmin, getAdmins, updateAdmin, deleteAdmin,login,getAdmin } = require('../controllers/admin/admin.controller');
 const {getRoles,getPermissions, getRolesAndPermissions,updatePermission,updateRole,createPermission,createRole} = require('../controllers/admin/roles.controller');
+const {getLeaderboard,addLeaderboard,deleteLeaderboard,updateLeaderboard}=require('../controllers/admin/leaderboard.controller')
 // Admin routes
 
 router.post('/login', login); // Login
@@ -25,6 +26,10 @@ router.put('/role/update-role/:id', verifyAdminAuthToken, updateRole); // List a
 router.post('/role/create-permission', verifyAdminAuthToken, createPermission); // Update admin details
 router.put('/role/update-permission/:id', verifyAdminAuthToken, updatePermission); // Delete admin
 
+router.get('/leaderboard', verifyAdminAuthToken, getLeaderboard); //
+router.put('/leaderboard/update/:id', verifyAdminAuthToken, updateLeaderboard); // 
+router.post('/leaderboard/add', verifyAdminAuthToken, addLeaderboard); // 
+router.get('/leaderboard/delete/:id', verifyAdminAuthToken, deleteLeaderboard); // 
 
 
 module.exports = router;

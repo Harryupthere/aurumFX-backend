@@ -146,9 +146,24 @@ const getCountryById = async (id) => {
 };
 
 
-  
+  const findWaitlistUserByEmail = async (email) => {
+  const [rows] = await db.query(`SELECT * FROM waitlist WHERE email = ?`, [email]);
+  return rows;
+};
+
+
+const createWaitlistUser = async (email, phone, ageRange, country, accountType,name) => {
+  const [result] = await db.query(
+    `INSERT INTO waitlist (email, phone, age_range, country, account_type,name) VALUES (?, ?, ?, ?, ?,?)`,
+    [email, phone, ageRange, country, accountType,name]
+  );
+  return result; // or return result.insertId if you just want the inserted ID
+};
+
 
 module.exports = {
+  findWaitlistUserByEmail,
+  createWaitlistUser,
   getCountries,
   getProfessions,
   getRegistrationTypes,
